@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya Trading Company - Dynamic Coming Soon</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* * 1. Custom CSS for the Pulsating Glow Effect (Silver/Grey)
+         */
+        @keyframes glow {
+            0%, 100% {
+                /* Start/End: Subtle, defined shadow */
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.3), 0 0 10px rgba(192, 192, 192, 0.1);
+            }
+            50% {
+                /* Middle: Brighter, wider glow (silvery effect) */
+                text-shadow: 0 0 12px #D1D5DB, 0 0 25px #9CA3AF, 0 0 40px #6B7280;
+            }
+        }
+
+        .animated-glow {
+            animation: glow 3s infinite alternate; 
+        }
+
+        /* * 2. Blinking Cursor for Typing Effect
+         */
+        @keyframes blink-cursor {
+            from { border-right-color: rgba(156, 163, 175, 1); } /* Gray-400 */
+            to { border-right-color: transparent; }
+        }
+
+        .typing-cursor {
+            /* Ensures the cursor blinks for the typing effect */
+            animation: blink-cursor 0.75s step-end infinite;
+            /* Using gray-400 for the cursor color */
+            border-right: 4px solid #9CA3AF; 
+        }
+
+    </style>
+</head>
+<!-- Use a deep black background and Inter font -->
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-6" style="font-family: 'Inter', sans-serif;">
+
+    <!-- Main Content Container -->
+    <div class="text-center max-w-4xl w-full">
+
+        <!-- Switching Text Container - Defines a stable height for animation -->
+        <div class="relative h-48 sm:h-64 mb-6 flex items-center justify-center">
+            
+            <!-- 
+                Dynamic Text Element 
+                - whitespace-nowrap prevents line breaks during typing.
+                - overflow-hidden hides text that hasn't been typed yet.
+            -->
+            <p id="dynamicText" class="
+                text-center
+                whitespace-nowrap overflow-hidden 
+                typing-cursor
+            " style="max-width: 100%;">
+                <!-- Text will be typed here by JavaScript -->
+            </p>
+        </div>
+        
+        <!-- Subtext (Static) -->
+        <p class="mt-8 text-xl sm:text-2xl text-gray-500 font-medium">
+            We are working hard to bring you a new, exceptional online experience.
+        </p>
+
+    </div>
+
+    <script>
+        const dynamicText = document.getElementById('dynamicText');
+
+        // Define the phrases, their corresponding Tailwind classes, and whether they should glow
+        const phrases = [
+            { 
+                text: "SHREYA TRADING COMPANY", 
+                class: "text-gray-400 text-4xl sm:text-6xl font-extrabold tracking-tight", 
+                glow: false 
+            },
+            { 
+                text: "Coming Soon", 
+                class: "text-gray-300 text-5xl sm:text-7xl md:text-7xl font-black uppercase", 
+                glow: true 
+            }
+        ];
+        
+        const typingSpeed = 70; // milliseconds per character
+        const deleteSpeed = 30; // faster deletion
+        const delayAfterType = 1500; // time the text stays fully typed
+        let phraseIndex = 0;
+
+        /**
+         * Clears all dynamic classes and sets the base classes for the typing animation.
+         */
+        function resetClasses() {
+            // Remove all existing classes (including glow, text sizes, etc.)
+            dynamicText.className = ''; 
+            // Re-apply essential classes for the typing mechanism
+            dynamicText.classList.add(
+                'text-center', 
+                'whitespace-nowrap', 
+                'overflow-hidden', 
+                'typing-cursor' 
+            );
+        }
+
+        /**
+         * Types the given text into the element character by character.
+         */
+        function typeWriter(element, text, speed, callback) {
+            let i = 0;
+            element.textContent = ''; 
+
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // Typing complete, call the callback after a delay
+                    setTimeout(callback, delayAfterType);
+                }
+            }
+            type();
+        }
+
+        /**
+         * Deletes the text from the element character by character (the wipe off effect).
+         */
+        function deleteWriter(element, speed, callback) {
+            let text = element.textContent;
+            let i = text.length;
+
+            function erase() {
+                if (i > 0) {
+                    text = text.substring(0, i - 1);
+                    element.textContent = text;
+                    i--;
+                    setTimeout(erase, speed);
+                } else {
+                    // Deletion complete, call the callback after a tiny pause
+                    setTimeout(callback, 200); 
+                }
+            }
+            erase();
+        }
+
+        /**
+         * Main function to control the sequence of typing and deleting.
+         */
+        function runTypingLoop() {
+            // Loop back to the start
+            if (phraseIndex >= phrases.length) {
+                phraseIndex = 0; 
+            }
+
+            const currentPhrase = phrases[phraseIndex];
+
+            // 1. Prepare element and apply specific styling
+            resetClasses();
+            dynamicText.classList.add(...currentPhrase.class.split(' '));
+            if (currentPhrase.glow) {
+                dynamicText.classList.add('animated-glow');
+            }
+
+            // 2. Start Typing
+            typeWriter(dynamicText, currentPhrase.text, typingSpeed, () => {
+                // 3. Start Deleting (Wipe Off)
+                deleteWriter(dynamicText, deleteSpeed, () => {
+                    phraseIndex++;
+                    // 4. Move to the next phrase
+                    runTypingLoop();
+                });
+            });
+        }
+
+        // Wait for the window to load, then start the animation loop
+        window.onload = function() {
+            runTypingLoop();
+        };
+    </script>
+
+</body>
+</html>
