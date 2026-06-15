@@ -1,189 +1,514 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shreya Trading Company - Dynamic Coming Soon</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <style>
-        /* * 1. Custom CSS for the Pulsating Glow Effect (Silver/Grey)
-         */
-        @keyframes glow {
-            0%, 100% {
-                /* Start/End: Subtle, defined shadow */
-                text-shadow: 0 0 5px rgba(255, 255, 255, 0.3), 0 0 10px rgba(192, 192, 192, 0.1);
-            }
-            50% {
-                /* Middle: Brighter, wider glow (silvery effect) */
-                text-shadow: 0 0 12px #D1D5DB, 0 0 25px #9CA3AF, 0 0 40px #6B7280;
-            }
-        }
-
-        .animated-glow {
-            animation: glow 3s infinite alternate; 
-        }
-
-        /* * 2. Blinking Cursor for Typing Effect
-         */
-        @keyframes blink-cursor {
-            from { border-right-color: rgba(156, 163, 175, 1); } /* Gray-400 */
-            to { border-right-color: transparent; }
-        }
-
-        .typing-cursor {
-            /* Ensures the cursor blinks for the typing effect */
-            animation: blink-cursor 0.75s step-end infinite;
-            /* Using gray-400 for the cursor color */
-            border-right: 4px solid #9CA3AF; 
-        }
-
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreya Trading Company – Distributors of Excellence</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 </head>
-<!-- Use a deep black background and Inter font -->
-<body class="bg-gray-900 min-h-screen flex items-center justify-center p-6" style="font-family: 'Inter', sans-serif;">
+<body>
 
-    <!-- Main Content Container -->
-    <div class="text-center max-w-4xl w-full">
+       <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-s">S</span>
+        <span class="logo-text">SHREYA <em>GROUP</em></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#distribution">Coverage</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
 
-        <!-- Switching Text Container - Defines a stable height for animation -->
-        <div class="relative h-48 sm:h-64 mb-6 flex items-center justify-center">
-            
-            <!-- 
-                Dynamic Text Element 
-                - whitespace-nowrap prevents line breaks during typing.
-                - overflow-hidden hides text that hasn't been typed yet.
-            -->
-            <p id="dynamicText" class="
-                text-center
-                whitespace-nowrap overflow-hidden 
-                typing-cursor
-            " style="max-width: 100%;">
-                <!-- Text will be typed here by JavaScript -->
-            </p>
+<!-- hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Established 2008 · Western UP's Trusted Distributor</p>
+      <h1 class="hero-title">
+        Connecting India's<br />
+        <span class="gold-text">Biggest Brands</span><br />
+        to Every Doorstep
+      </h1>
+      <p class="hero-sub">
+        From FMCG giants to pharma leaders — Shreya Trading Company delivers
+        across 11 districts of Western UP with 9,500+ outlets and 433 active sub-stockists.
+      </p>
+      <div class="hero-actions">
+        <a href="#brands" class="btn-primary">Our Brand Partners</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-number" data-target="9500">0</span>
+        <span class="stat-suffix">+</span>
+        <p class="stat-label">Outlet Base</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-number" data-target="433">0</span>
+        <p class="stat-label">Active Sub-Stockists</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-number" data-target="11">0</span>
+        <p class="stat-label">Districts Covered</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-number" data-target="60">0</span>
+        <span class="stat-suffix">Cr+</span>
+        <p class="stat-label">Annual Turnover</p>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!--ABOUT-->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <p class="section-eyebrow">Our Organisation</p>
+          <h2 class="section-title">15+ Years of<br /><span class="gold-text">Distribution Excellence</span></h2>
+          <p class="about-body">
+            Shreya Trading Company (Partnership Firm) was established in 2008 in association
+            with Hindustan Unilever Ltd. Over the years, we have built deep expertise in
+            wholesale trade, distribution and marketing across Western Uttar Pradesh.
+          </p>
+          <p class="about-body">
+            Migrating to a formal partnership concern in 2018, we today stand as a preferred
+            distributor for India's most respected FMCG, FMEG, Telecom, Pharma, OTC and
+            Appliance brands — giving each principal robust infrastructure, proven systems, and
+            a long-term distribution network.
+          </p>
+          <div class="about-tags">
+            <span class="tag">FMCG</span>
+            <span class="tag">FMEG</span>
+            <span class="tag">Pharma</span>
+            <span class="tag">Telecom</span>
+            <span class="tag">OTC Products</span>
+            <span class="tag">Appliances</span>
+          </div>
         </div>
-        
-        <!-- Subtext (Static) -->
-        <p class="mt-8 text-xl sm:text-2xl text-gray-500 font-medium">
-            We are working hard to bring you a new, exceptional online experience.
-        </p>
+        <div class="about-right reveal">
+          <div class="vision-card">
+            <div class="vision-icon">◈</div>
+            <h3>Our Vision</h3>
+            <p>
+              To associate with leading organisations and rejuvenate new categories within our
+              portfolio — building infrastructure, processes and systems for long-term
+              distribution dominance in the Western UP region.
+            </p>
+          </div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <strong>2008</strong> — Founded with HUL as anchor principal
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <strong>2009</strong> — Joined Perfetti Van Melle, Ghaziabad
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <strong>2010</strong> — Mondelez India (Cadbury) partnership
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <strong>2012</strong> — Johnson &amp; Johnson association
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <strong>2018</strong> — Became formal partnership firm
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot gold"></div>
+              <div class="tl-content">
+                <strong>Today</strong> — 60Cr+ turnover, 12+ brand principals
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!--  BRANDS MARQUEE -->
+  <section class="brands-section section" id="brands">
+    <div class="container">
+      <p class="section-eyebrow text-center reveal">Our Principal Partners</p>
+      <h2 class="section-title text-center reveal">
+        Trusted by India's<br /><span class="gold-text">Market Leaders</span>
+      </h2>
+      <p class="section-sub text-center reveal">
+        We are the distribution backbone for some of the most recognised consumer brands in India.
+      </p>
     </div>
 
-    <script>
-        const dynamicText = document.getElementById('dynamicText');
+    <!-- MARQUEE ROW 1 — left to right -->
+    <div class="marquee-wrapper">
+      <div class="marquee-track track-ltr">
+        <div class="brand-card"><div class="brand-abbr hul">HUL</div><p>Hindustan Unilever</p></div>
+        <div class="brand-card"><div class="brand-abbr jnj">J&J</div><p>Johnson &amp; Johnson</p></div>
+        <div class="brand-card"><div class="brand-abbr mdlz">MDLZ</div><p>Mondelēz / Cadbury</p></div>
+        <div class="brand-card"><div class="brand-abbr pvm">PVM</div><p>Perfetti Van Melle</p></div>
+        <div class="brand-card"><div class="brand-abbr hvl">HVL</div><p>Havells India</p></div>
+        <div class="brand-card"><div class="brand-abbr zyd">ZW</div><p>Zydus Wellness</p></div>
+        <div class="brand-card"><div class="brand-abbr mi">mi</div><p>Xiaomi</p></div>
+        <div class="brand-card"><div class="brand-abbr cpl">CIP</div><p>Cipla</p></div>
+        <div class="brand-card"><div class="brand-abbr him">HIM</div><p>Himalaya Wellness</p></div>
+        <div class="brand-card"><div class="brand-abbr gsk">GSK</div><p>GSK</p></div>
+        <div class="brand-card"><div class="brand-abbr mrc">MRC</div><p>Marico</p></div>
+        <div class="brand-card"><div class="brand-abbr kh">KH</div><p>Kraft Heinz</p></div>
+        <!-- duplicate for infinite scroll -->
+        <div class="brand-card"><div class="brand-abbr hul">HUL</div><p>Hindustan Unilever</p></div>
+        <div class="brand-card"><div class="brand-abbr jnj">J&J</div><p>Johnson &amp; Johnson</p></div>
+        <div class="brand-card"><div class="brand-abbr mdlz">MDLZ</div><p>Mondelēz / Cadbury</p></div>
+        <div class="brand-card"><div class="brand-abbr pvm">PVM</div><p>Perfetti Van Melle</p></div>
+        <div class="brand-card"><div class="brand-abbr hvl">HVL</div><p>Havells India</p></div>
+        <div class="brand-card"><div class="brand-abbr zyd">ZW</div><p>Zydus Wellness</p></div>
+        <div class="brand-card"><div class="brand-abbr mi">mi</div><p>Xiaomi</p></div>
+        <div class="brand-card"><div class="brand-abbr cpl">CIP</div><p>Cipla</p></div>
+        <div class="brand-card"><div class="brand-abbr him">HIM</div><p>Himalaya Wellness</p></div>
+        <div class="brand-card"><div class="brand-abbr gsk">GSK</div><p>GSK</p></div>
+        <div class="brand-card"><div class="brand-abbr mrc">MRC</div><p>Marico</p></div>
+        <div class="brand-card"><div class="brand-abbr kh">KH</div><p>Kraft Heinz</p></div>
+      </div>
+    </div>
 
-        // Define the phrases, their corresponding Tailwind classes, and whether they should glow
-        const phrases = [
-            { 
-                text: "SHREYA TRADING COMPANY", 
-                class: "text-gray-400 text-4xl sm:text-6xl font-extrabold tracking-tight", 
-                glow: false 
-            },
-            { 
-                text: "Coming Soon", 
-                class: "text-gray-300 text-5xl sm:text-7xl md:text-7xl font-black uppercase", 
-                glow: true 
-            }
-        ];
-        
-        const typingSpeed = 70; // milliseconds per character
-        const deleteSpeed = 30; // faster deletion
-        const delayAfterType = 1500; // time the text stays fully typed
-        let phraseIndex = 0;
+    <!-- Brands Detail Grid -->
+    <div class="container brands-grid-container">
+      <div class="brands-detail-grid">
+        <div class="brand-detail-card reveal">
+          <div class="bdc-icon fmcg">FMCG</div>
+          <h4>FMCG</h4>
+          <p>HUL, Mondelēz (Cadbury), Perfetti Van Melle, Marico, Kraft Heinz</p>
+        </div>
+        <div class="brand-detail-card reveal">
+          <div class="bdc-icon fmeg">FMEG</div>
+          <h4>FMEG &amp; Electronics</h4>
+          <p>Havells India, Xiaomi (Mi)</p>
+        </div>
+        <div class="brand-detail-card reveal">
+          <div class="bdc-icon pharma">PH</div>
+          <h4>Pharma &amp; OTC</h4>
+          <p>Cipla, Himalaya Wellness, Zydus Wellness, GSK</p>
+        </div>
+        <div class="brand-detail-card reveal">
+          <div class="bdc-icon health">HC</div>
+          <h4>Health &amp; Wellness</h4>
+          <p>Johnson &amp; Johnson, Himalaya Wellness, Zydus Wellness</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        /**
-         * Clears all dynamic classes and sets the base classes for the typing animation.
-         */
-        function resetClasses() {
-            // Remove all existing classes (including glow, text sizes, etc.)
-            dynamicText.className = ''; 
-            // Re-apply essential classes for the typing mechanism
-            dynamicText.classList.add(
-                'text-center', 
-                'whitespace-nowrap', 
-                'overflow-hidden', 
-                'typing-cursor' 
-            );
-        }
+  <!-- ═══════════════════════════════════════════
+       DISTRIBUTION COVERAGE
+  ════════════════════════════════════════════ -->
+  <section class="distribution section" id="distribution">
+    <div class="container">
+      <p class="section-eyebrow text-center reveal">Geographic Reach</p>
+      <h2 class="section-title text-center reveal">Distribution in<br /><span class="gold-text">Western UP</span></h2>
+      <p class="section-sub text-center reveal">
+        Direct coverage across 11 districts — from Ghaziabad to Aligarh — with a robust network
+        of sub-stockists ensuring last-mile penetration.
+      </p>
 
-        /**
-         * Types the given text into the element character by character.
-         */
-        function typeWriter(element, text, speed, callback) {
-            let i = 0;
-            element.textContent = ''; 
+      <div class="dist-grid">
+        <!-- District Cards -->
+        <div class="dist-cards reveal">
+          <div class="dist-card-grid">
+            <div class="dist-item"><span class="dist-num">01</span><span>Ghaziabad</span></div>
+            <div class="dist-item"><span class="dist-num">02</span><span>GB Nagar</span></div>
+            <div class="dist-item"><span class="dist-num">03</span><span>Meerut</span></div>
+            <div class="dist-item"><span class="dist-num">04</span><span>Bhagpat</span></div>
+            <div class="dist-item"><span class="dist-num">05</span><span>Muzaffarnagar</span></div>
+            <div class="dist-item"><span class="dist-num">06</span><span>Sahranpur</span></div>
+            <div class="dist-item"><span class="dist-num">07</span><span>Bijnor</span></div>
+            <div class="dist-item"><span class="dist-num">08</span><span>JB Nagar</span></div>
+            <div class="dist-item"><span class="dist-num">09</span><span>Moradabad</span></div>
+            <div class="dist-item"><span class="dist-num">10</span><span>Bulandshar</span></div>
+            <div class="dist-item"><span class="dist-num">11</span><span>Aligarh</span></div>
+          </div>
+        </div>
 
-            function type() {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                } else {
-                    // Typing complete, call the callback after a delay
-                    setTimeout(callback, delayAfterType);
-                }
-            }
-            type();
-        }
+        <!-- Coverage Map Visual -->
+        <div class="dist-map-panel reveal">
+          <div class="map-visual">
+            <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" class="up-map-svg">
+              <!-- Stylised Western UP blob -->
+              <defs>
+                <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#C8922A" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#C8922A" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="160" cy="210" rx="130" ry="180" fill="url(#mapGlow)"/>
+              <!-- Main territory -->
+              <path d="M80,50 L240,50 L280,120 L270,220 L240,310 L200,380 L160,390 L120,380 L80,310 L50,220 L40,120 Z"
+                fill="#C8922A" fill-opacity="0.12" stroke="#C8922A" stroke-width="2" stroke-opacity="0.5"/>
 
-        /**
-         * Deletes the text from the element character by character (the wipe off effect).
-         */
-        function deleteWriter(element, speed, callback) {
-            let text = element.textContent;
-            let i = text.length;
+              <!-- District dots -->
+              <g class="dist-dots">
+                <circle cx="155" cy="200" r="6" fill="#C8922A"/>
+                <text x="165" y="204" class="map-label">Ghaziabad</text>
 
-            function erase() {
-                if (i > 0) {
-                    text = text.substring(0, i - 1);
-                    element.textContent = text;
-                    i--;
-                    setTimeout(erase, speed);
-                } else {
-                    // Deletion complete, call the callback after a tiny pause
-                    setTimeout(callback, 200); 
-                }
-            }
-            erase();
-        }
+                <circle cx="155" cy="230" r="5" fill="#C8922A" fill-opacity="0.8"/>
+                <text x="165" y="234" class="map-label">GB Nagar</text>
 
-        /**
-         * Main function to control the sequence of typing and deleting.
-         */
-        function runTypingLoop() {
-            // Loop back to the start
-            if (phraseIndex >= phrases.length) {
-                phraseIndex = 0; 
-            }
+                <circle cx="135" cy="170" r="5" fill="#C8922A" fill-opacity="0.8"/>
+                <text x="145" y="174" class="map-label">Meerut</text>
 
-            const currentPhrase = phrases[phraseIndex];
+                <circle cx="110" cy="155" r="4" fill="#C8922A" fill-opacity="0.7"/>
+                <text x="120" y="159" class="map-label">Bhagpat</text>
 
-            // 1. Prepare element and apply specific styling
-            resetClasses();
-            dynamicText.classList.add(...currentPhrase.class.split(' '));
-            if (currentPhrase.glow) {
-                dynamicText.classList.add('animated-glow');
-            }
+                <circle cx="120" cy="110" r="5" fill="#C8922A" fill-opacity="0.8"/>
+                <text x="130" y="114" class="map-label">Muzaffarnagar</text>
 
-            // 2. Start Typing
-            typeWriter(dynamicText, currentPhrase.text, typingSpeed, () => {
-                // 3. Start Deleting (Wipe Off)
-                deleteWriter(dynamicText, deleteSpeed, () => {
-                    phraseIndex++;
-                    // 4. Move to the next phrase
-                    runTypingLoop();
-                });
-            });
-        }
+                <circle cx="130" cy="80" r="4" fill="#C8922A" fill-opacity="0.7"/>
+                <text x="140" y="84" class="map-label">Sahranpur</text>
 
-        // Wait for the window to load, then start the animation loop
-        window.onload = function() {
-            runTypingLoop();
-        };
-    </script>
+                <circle cx="175" cy="110" r="4" fill="#C8922A" fill-opacity="0.7"/>
+                <text x="183" y="114" class="map-label">Bijnor</text>
 
+                <circle cx="170" cy="230" r="4" fill="#C8922A" fill-opacity="0.7"/>
+                <text x="178" y="234" class="map-label">JB Nagar</text>
+
+                <circle cx="195" cy="160" r="5" fill="#C8922A" fill-opacity="0.8"/>
+                <text x="203" y="164" class="map-label">Moradabad</text>
+
+                <circle cx="155" cy="265" r="5" fill="#C8922A" fill-opacity="0.8"/>
+                <text x="163" y="269" class="map-label">Bulandshar</text>
+
+                <circle cx="140" cy="310" r="5" fill="#C8922A" fill-opacity="0.8"/>
+                <text x="148" y="314" class="map-label">Aligarh</text>
+              </g>
+            </svg>
+          </div>
+          <div class="map-stats-row">
+            <div class="ms-item">
+              <strong>9,500+</strong>
+              <p>Outlets</p>
+            </div>
+            <div class="ms-item">
+              <strong>433</strong>
+              <p>Sub Stockists</p>
+            </div>
+            <div class="ms-item">
+              <strong>11</strong>
+              <p>Districts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MANAGEMENT TEAM
+  ════════════════════════════════════════════ -->
+  <section class="team section" id="team">
+    <div class="container">
+      <p class="section-eyebrow text-center reveal">Leadership</p>
+      <h2 class="section-title text-center reveal">The <span class="gold-text">Management Team</span></h2>
+      <p class="section-sub text-center reveal">
+        Decades of combined experience in wholesale trade, distribution and marketing
+        across India's most competitive consumer categories.
+      </p>
+
+      <div class="team-cards">
+        <div class="team-card reveal">
+          <div class="team-avatar">AM</div>
+          <div class="team-info">
+            <h3>Mr. Ajay Mohan</h3>
+            <span class="team-role">Partner · MCA</span>
+            <p>
+              With 25 years of experience overseeing operations across HUL, Perfetti Van Melle
+              India Pvt Ltd and Havells India Limited, Mr. Ajay Mohan has driven the company from
+              its modest beginnings to a 60Cr+ turnover enterprise.
+            </p>
+            <div class="team-brands">
+              <span>HUL</span><span>Perfetti</span><span>Havells</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-card reveal">
+          <div class="team-avatar">HM</div>
+          <div class="team-info">
+            <h3>Mr. Hemant Mohan</h3>
+            <span class="team-role">Partner</span>
+            <p>
+              A seasoned professional with 25 years of sales and marketing experience in pharma
+              products. His visional energy has propelled growth across Cadbury India, Johnson &amp;
+              Johnson, and Zydus Wellness partnerships.
+            </p>
+            <div class="team-brands">
+              <span>Cadbury</span><span>J&amp;J</span><span>Zydus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ACHIEVEMENTS
+  ════════════════════════════════════════════ -->
+  <section class="achievements section" id="achievements">
+    <div class="container">
+      <p class="section-eyebrow text-center reveal">Milestones</p>
+      <h2 class="section-title text-center reveal">Our <span class="gold-text">Achievements</span></h2>
+
+      <div class="ach-grid">
+        <div class="ach-card reveal">
+          <span class="ach-year">2008</span>
+          <p>First to implement the CIDC (direct coverage) project in UP — starting at ₹28 lac/month, closing the year at ₹1.5 Cr.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2008</span>
+          <p>Secured HUL association, serving rural Ghaziabad and GB Nagar markets.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2009</span>
+          <p>Joined Perfetti Van Melle India as distributor for the Ghaziabad region.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2010</span>
+          <p>Mondelēz India Limited — covering Ghaziabad and Hapur districts.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2012</span>
+          <p>JNJ (Johnson &amp; Johnson) partnership expanded operations to Muzaffarnagar, Saharanpur, Meerut, Bulandshahr and GB Nagar.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2015</span>
+          <p>Marico association added oil category, extending reach to Bulandshahr, GB Nagar, Meerut and Hapur districts.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2017</span>
+          <p>GSK distribution activated for JB Nagar, Amroha, Bulandshahr, GB Nagar and Hapur.</p>
+        </div>
+        <div class="ach-card reveal">
+          <span class="ach-year">2019</span>
+          <p>Havells India joined, further expanding footprint in multiple districts of Western UP.</p>
+        </div>
+        <div class="ach-card ach-highlight reveal">
+          <span class="ach-year">Today</span>
+          <p>Running with <strong>60Cr+ annual turnover</strong>, 12+ brand principals, 9,500+ outlets and 433 active sub-stockists across 11 districts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════════ -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <p class="section-eyebrow text-center reveal">Reach Us</p>
+      <h2 class="section-title text-center reveal">Get in <span class="gold-text">Touch</span></h2>
+      <p class="section-sub text-center reveal">
+        Looking to partner with us, explore distribution opportunities, or simply
+        learn more? We'd love to hear from you.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-avatar">AM</div>
+          <h3>Mr. Ajay Mohan</h3>
+          <p class="contact-role">Partner</p>
+          <div class="contact-details">
+            <div class="cd-row">
+              <span class="cd-icon">📍</span>
+              <span>G-251, Patel Nagar 3rd, Ghaziabad – 201001</span>
+            </div>
+            <div class="cd-row">
+              <span class="cd-icon">📞</span>
+              <a href="tel:+919718562400">+91-9718562400</a>
+            </div>
+            <div class="cd-row">
+              <span class="cd-icon">✉</span>
+              <a href="mailto:ayajmohan_2002@yahoo.com">ayajmohan_2002@yahoo.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-avatar">HM</div>
+          <h3>Mr. Hemant Mohan</h3>
+          <p class="contact-role">Partner</p>
+          <div class="contact-details">
+            <div class="cd-row">
+              <span class="cd-icon">📍</span>
+              <span>G-251, Patel Nagar 3rd, Ghaziabad – 201001</span>
+            </div>
+            <div class="cd-row">
+              <span class="cd-icon">📞</span>
+              <a href="tel:+919718562300">+91-9718562300</a>
+            </div>
+            <div class="cd-row">
+              <span class="cd-icon">✉</span>
+              <a href="mailto:hemant.mohan@yahoo.in">hemant.mohan@yahoo.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-s">S</span>
+        <div>
+          <p class="footer-name">Shreya Trading Company</p>
+          <p class="footer-tagline">Distributors of Excellence since 2008</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#brands">Brands</a>
+        <a href="#distribution">Coverage</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2025 Shreya Group. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
